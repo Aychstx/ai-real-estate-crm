@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Real Estate CRM — by Ayesha Qaisar</title>
+<meta name="description" content="AI Real Estate CRM dashboard for properties, leads, site visits and deals pipeline with WhatsApp follow-up, by Ayesha Qaisar, Professional Web Developer, Researcher and Mentor.">
+<style>
+:root{--navy:#172333;--cream:#F8EDE5;--peach:#E8CFC0;--dusty:#D9B8A5;--charcoal:#1D2227;--white:#fff;--accent:#b06a45;--ok:#1e7d4f;--warn:#b07a1e;--bad:#b03a3a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--charcoal)}
+header{background:var(--navy);color:var(--cream);padding:28px 20px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+header h1{font-size:clamp(26px,4vw,40px);letter-spacing:.2px}
+header p{color:var(--peach);margin-top:8px;max-width:760px;line-height:1.55}
+.credit{margin-top:12px;font-size:14px;color:var(--dusty)}
+main{padding:22px 0 40px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:20px}
+.stat{background:var(--white);border:1px solid var(--peach);border-radius:14px;padding:16px;box-shadow:0 4px 14px rgba(23,35,51,.06)}
+.stat b{display:block;font-size:26px;color:var(--navy)}
+.stat span{font-size:13px;color:#6b5a4e}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.card{background:var(--white);border:1px solid var(--peach);border-radius:16px;padding:18px;box-shadow:0 4px 14px rgba(23,35,51,.06)}
+.card h2{color:var(--navy);font-size:20px;margin-bottom:6px}
+.card .sub{font-size:13px;color:#6b5a4e;margin-bottom:12px;line-height:1.5}
+label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--dusty);border-radius:10px;background:#fffdfb;font:inherit;font-size:14px}
+button{background:var(--navy);color:var(--cream);border:0;border-radius:10px;padding:11px 16px;font:inherit;font-weight:600;cursor:pointer;margin-top:12px}
+button:hover{background:#22344d}
+button.ghost{background:var(--peach);color:var(--navy)}
+button.small{padding:6px 10px;font-size:13px;margin-top:6px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.list{margin-top:14px;display:flex;flex-direction:column;gap:10px;max-height:420px;overflow:auto}
+.item{border:1px solid var(--peach);border-radius:12px;padding:12px;background:#fffaf6}
+.item b{color:var(--navy)}
+.meta{font-size:13px;color:#6b5a4e;line-height:1.55;margin-top:3px}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;background:var(--peach);color:var(--navy)}
+.badge.ok{background:#d9efe2;color:var(--ok)}.badge.warn{background:#f7ead2;color:var(--warn)}.badge.bad{background:#f6dddd;color:var(--bad)}
+.pipeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:14px}
+.stage{background:#fffaf6;border:1px dashed var(--dusty);border-radius:12px;padding:12px;min-height:110px}
+.stage h3{font-size:14px;color:var(--navy);margin-bottom:8px}
+.stage .item{margin-bottom:8px}
+a.wa{display:inline-block;margin-top:8px;background:#1e7d4f;color:#fff;text-decoration:none;padding:7px 12px;border-radius:9px;font-size:13px;font-weight:600}
+.full{grid-column:1/-1}
+footer{background:var(--navy);color:var(--peach);padding:24px 20px;font-size:14px;line-height:1.7}
+footer a{color:var(--cream)}
+@media(max-width:640px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>AI Real Estate CRM</h1>
+<p>One smart dashboard for real estate agencies and property dealers: manage property listings, capture buyer and tenant leads, schedule site visits, and move every deal through a clear pipeline — with WhatsApp follow-up in one tap.</p>
+<p class="credit">Built by <b>Ayesha Qaisar</b> — Professional Web Developer, Researcher and Mentor</p>
+</div></header>
+
+<main><div class="wrap">
+<section class="stats" id="stats"></section>
+
+<div class="grid">
+<section class="card">
+<h2>Properties</h2>
+<p class="sub">Add houses, flats, plots and commercial listings with price, city, area and status. Search and filter your inventory instantly.</p>
+<label>Property title</label><input id="pTitle" placeholder="e.g. 5 Marla House in Bahria Town">
+<div class="row">
+<div><label>City / Area</label><input id="pCity" placeholder="Rawalpindi — Bahria Town"></div>
+<div><label>Type</label><select id="pType"><option>House</option><option>Flat</option><option>Plot</option><option>Commercial</option><option>Office</option></select></div>
+</div>
+<div class="row">
+<div><label>Price (PKR)</label><input id="pPrice" type="number" min="0" placeholder="18500000"></div>
+<div><label>Status</label><select id="pStatus"><option>Available</option><option>Under Offer</option><option>Sold</option><option>Rented</option></select></div>
+</div>
+<label>Size / details</label><input id="pSize" placeholder="5 Marla, 3 bed, 2 bath">
+<button onclick="addProperty()">Add Property</button>
+<label>Search properties</label><input id="pSearch" placeholder="Search title, city, type..." oninput="render()">
+<div class="list" id="propertyList"></div>
+</section>
+
+<section class="card">
+<h2>Leads</h2>
+<p class="sub">Capture every buyer, tenant and investor lead with budget and interest, then follow up on WhatsApp before the lead goes cold.</p>
+<label>Lead name</label><input id="lName" placeholder="e.g. Ahmed Raza">
+<div class="row">
+<div><label>Phone / WhatsApp</label><input id="lPhone" placeholder="03xx xxxxxxx"></div>
+<div><label>Interest</label><select id="lInterest"><option>Buy</option><option>Rent</option><option>Invest</option><option>Sell</option></select></div>
+</div>
+<div class="row">
+<div><label>Budget (PKR)</label><input id="lBudget" type="number" min="0" placeholder="15000000"></div>
+<div><label>Preferred city / area</label><input id="lCity" placeholder="Islamabad — DHA"></div>
+</div>
+<button onclick="addLead()">Add Lead</button>
+<label>Search leads</label><input id="lSearch" placeholder="Search name, city, interest..." oninput="render()">
+<div class="list" id="leadList"></div>
+</section>
+
+<section class="card">
+<h2>Site Visits</h2>
+<p class="sub">Schedule property visits for leads, prevent double-booking the same property at the same time, and send WhatsApp reminders.</p>
+<label>Lead name</label><input id="vLead" placeholder="e.g. Ahmed Raza">
+<label>Property title</label><input id="vProperty" placeholder="e.g. 5 Marla House in Bahria Town">
+<div class="row">
+<div><label>Date</label><input id="vDate" type="date"></div>
+<div><label>Time</label><input id="vTime" type="time"></div>
+</div>
+<label>Lead phone / WhatsApp</label><input id="vPhone" placeholder="03xx xxxxxxx">
+<button onclick="addVisit()">Schedule Visit</button>
+<div class="list" id="visitList"></div>
+</section>
+
+<section class="card">
+<h2>Deals Pipeline</h2>
+<p class="sub">Track every deal from first enquiry to closed sale. Pipeline value and expected commission update automatically.</p>
+<label>Deal title</label><input id="dTitle" placeholder="e.g. Ahmed Raza — 5 Marla House">
+<div class="row">
+<div><label>Deal value (PKR)</label><input id="dValue" type="number" min="0" placeholder="18000000"></div>
+<div><label>Commission %</label><input id="dCommission" type="number" min="0" step="0.1" value="1"></div>
+</div>
+<label>Stage</label>
+<select id="dStage"><option>New Lead</option><option>Visit Scheduled</option><option>Negotiation</option><option>Closed Won</option><option>Closed Lost</option></select>
+<button onclick="addDeal()">Add Deal</button>
+</section>
+
+<section class="card full">
+<h2>Pipeline Board</h2>
+<p class="sub">Move deals forward with one click. Closed Won deals count toward your sales and commission totals.</p>
+<div class="pipeline" id="pipeline"></div>
+</section>
+</div>
+</div></main>
+
+<footer><div class="wrap">
+<b>AI Real Estate CRM</b> — by Ayesha Qaisar, Professional Web Developer, Researcher and Mentor.<br>
+Want this as a custom full-stack system for your agency — secure agent logins, property photos and maps, automated WhatsApp follow-ups, commission reports and a cloud database?
+Contact: <a href="mailto:aychstx@gmail.com">aychstx@gmail.com</a> ·
+Website: <a href="https://ayeshaqaisar.aychstx.workers.dev">ayeshaqaisar.aychstx.workers.dev</a> ·
+LinkedIn: <a href="https://www.linkedin.com/in/aychstx/">linkedin.com/in/aychstx</a><br>
+© 2026 Ayesha Qaisar. All Rights Reserved.
+</div></footer>
+
+<script>
+const KEY="ai-real-estate-crm-v1";
+const stages=["New Lead","Visit Scheduled","Negotiation","Closed Won","Closed Lost"];
+let db=load();
+function seed(){return{
+properties:[
+{id:1,title:"5 Marla House in Bahria Town",city:"Rawalpindi — Bahria Town",type:"House",price:18500000,status:"Available",size:"5 Marla, 3 bed, 2 bath"},
+{id:2,title:"2 Bed Flat in DHA Phase 2",city:"Islamabad — DHA Phase 2",type:"Flat",price:12000000,status:"Available",size:"950 sq ft, 2 bed, 2 bath"},
+{id:3,title:"10 Marla Plot in Gulberg Greens",city:"Islamabad — Gulberg Greens",type:"Plot",price:24000000,status:"Under Offer",size:"10 Marla, corner plot"}],
+leads:[
+{id:1,name:"Ahmed Raza",phone:"03001234567",interest:"Buy",budget:18000000,city:"Rawalpindi — Bahria Town"},
+{id:2,name:"Fatima Noor",phone:"03217654321",interest:"Rent",budget:85000,city:"Islamabad — DHA"}],
+visits:[{id:1,lead:"Ahmed Raza",property:"5 Marla House in Bahria Town",date:new Date().toISOString().slice(0,10),time:"16:00",phone:"03001234567"}],
+deals:[
+{id:1,title:"Ahmed Raza — 5 Marla House",value:18000000,commission:1,stage:"Visit Scheduled"},
+{id:2,title:"Investor — Gulberg Plot",value:23500000,commission:1,stage:"Negotiation"}]}}
+function load(){try{const raw=localStorage.getItem(KEY);if(raw)return JSON.parse(raw)}catch(e){}return seed()}
+function save(){localStorage.setItem(KEY,JSON.stringify(db))}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function money(n){return "PKR "+Number(n||0).toLocaleString("en-PK")}
+function waLink(phone,text){const p=String(phone||"").replace(/\D/g,"").replace(/^0/,"92");return "https://wa.me/"+p+"?text="+encodeURIComponent(text)}
+function val(id){return document.getElementById(id).value.trim()}
+function addProperty(){
+ const title=val("pTitle");if(!title){alert("Please enter a property title.");return}
+ db.properties.unshift({id:Date.now(),title,city:val("pCity"),type:val("pType"),price:Number(val("pPrice"))||0,status:val("pStatus"),size:val("pSize")});
+ save();render()}
+function addLead(){
+ const name=val("lName");if(!name){alert("Please enter the lead name.");return}
+ db.leads.unshift({id:Date.now(),name,phone:val("lPhone"),interest:val("lInterest"),budget:Number(val("lBudget"))||0,city:val("lCity")});
+ save();render()}
+function addVisit(){
+ const lead=val("vLead"),property=val("vProperty"),date=val("vDate"),time=val("vTime");
+ if(!lead||!property||!date||!time){alert("Please complete lead, property, date and time.");return}
+ const clash=db.visits.some(v=>v.property.toLowerCase()===property.toLowerCase()&&v.date===date&&v.time===time);
+ if(clash){alert("This property already has a visit at that date and time. Please choose another slot.");return}
+ db.visits.unshift({id:Date.now(),lead,property,date,time,phone:val("vPhone")});
+ save();render()}
+function addDeal(){
+ const title=val("dTitle");if(!title){alert("Please enter a deal title.");return}
+ db.deals.unshift({id:Date.now(),title,value:Number(val("dValue"))||0,commission:Number(val("dCommission"))||0,stage:val("dStage")});
+ save();render()}
+function moveDeal(id,dir){
+ const d=db.deals.find(x=>x.id===id);if(!d)return;
+ const i=stages.indexOf(d.stage);const n=Math.min(stages.length-1,Math.max(0,i+dir));
+ d.stage=stages[n];save();render()}
+function removeItem(kind,id){db[kind]=db[kind].filter(x=>x.id!==id);save();render()}
+function badge(status){
+ const cls=status==="Available"||status==="Closed Won"?"ok":status==="Sold"||status==="Closed Lost"?"bad":"warn";
+ return '<span class="badge '+cls+'">'+esc(status)+"</span>"}
+function render(){
+ const today=new Date().toISOString().slice(0,10);
+ const openDeals=db.deals.filter(d=>d.stage!=="Closed Won"&&d.stage!=="Closed Lost");
+ const won=db.deals.filter(d=>d.stage==="Closed Won");
+ const pipelineValue=openDeals.reduce((s,d)=>s+d.value,0);
+ const commission=won.reduce((s,d)=>s+d.value*d.commission/100,0)
+   +openDeals.reduce((s,d)=>s+d.value*d.commission/100,0);
+ document.getElementById("stats").innerHTML=[
+  [db.properties.length,"Total properties"],
+  [db.properties.filter(p=>p.status==="Available").length,"Available listings"],
+  [db.leads.length,"Active leads"],
+  [db.visits.filter(v=>v.date>=today).length,"Upcoming visits"],
+  [money(pipelineValue),"Open pipeline value"],
+  [money(commission),"Expected commission"]
+ ].map(x=>'<div class="stat"><b>'+esc(x[0])+"</b><span>"+esc(x[1])+"</span></div>").join("");
+
+ const pq=val("pSearch").toLowerCase();
+ document.getElementById("propertyList").innerHTML=db.properties
+  .filter(p=>!pq||(p.title+" "+p.city+" "+p.type+" "+p.status).toLowerCase().includes(pq))
+  .map(p=>'<div class="item"><b>'+esc(p.title)+"</b> "+badge(p.status)
+   +'<div class="meta">'+esc(p.type)+" · "+esc(p.city)+"<br>"+esc(p.size)+"<br><b>"+money(p.price)+"</b></div>"
+   +'<button class="small ghost" onclick="removeItem(\'properties\','+p.id+')">Remove</button></div>').join("")
+  ||'<div class="meta">No properties match your search.</div>';
+
+ const lq=val("lSearch").toLowerCase();
+ document.getElementById("leadList").innerHTML=db.leads
+  .filter(l=>!lq||(l.name+" "+l.city+" "+l.interest).toLowerCase().includes(lq))
+  .map(l=>'<div class="item"><b>'+esc(l.name)+'</b> <span class="badge">'+esc(l.interest)+"</span>"
+   +'<div class="meta">Budget: <b>'+money(l.budget)+"</b><br>"+esc(l.city)+"<br>"+esc(l.phone)+"</div>"
+   +'<a class="wa" target="_blank" rel="noopener" href="'+waLink(l.phone,"Assalamualaikum "+l.name+", thank you for your interest in properties in "+l.city+". I have options within your budget. When would you like to visit?")+'">WhatsApp follow-up</a> '
+   +'<button class="small ghost" onclick="removeItem(\'leads\','+l.id+')">Remove</button></div>').join("")
+  ||'<div class="meta">No leads match your search.</div>';
+
+ document.getElementById("visitList").innerHTML=db.visits
+  .slice().sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))
+  .map(v=>'<div class="item"><b>'+esc(v.property)+'</b><div class="meta">Lead: '+esc(v.lead)
+   +"<br>"+esc(v.date)+" at "+esc(v.time)+"</div>"
+   +'<a class="wa" target="_blank" rel="noopener" href="'+waLink(v.phone,"Assalamualaikum "+v.lead+", reminder: your visit to "+v.property+" is scheduled on "+v.date+" at "+v.time+". See you there.")+'">WhatsApp reminder</a> '
+   +'<button class="small ghost" onclick="removeItem(\'visits\','+v.id+')">Remove</button></div>').join("")
+  ||'<div class="meta">No visits scheduled yet.</div>';
+
+ document.getElementById("pipeline").innerHTML=stages.map(stage=>{
+  const deals=db.deals.filter(d=>d.stage===stage);
+  const total=deals.reduce((s,d)=>s+d.value,0);
+  return '<div class="stage"><h3>'+esc(stage)+" ("+deals.length+")</h3>"
+   +'<div class="meta">'+money(total)+"</div>"
+   +deals.map(d=>'<div class="item"><b>'+esc(d.title)+'</b><div class="meta">'+money(d.value)
+     +" · Commission "+esc(d.commission)+"% = "+money(d.value*d.commission/100)+"</div>"
+     +'<button class="small ghost" onclick="moveDeal('+d.id+',-1)">← Back</button> '
+     +'<button class="small" onclick="moveDeal('+d.id+',1)">Next →</button> '
+     +'<button class="small ghost" onclick="removeItem(\'deals\','+d.id+')">Remove</button></div>').join("")
+   +"</div>"}).join("");
+}
+render();
+</script>
+</body>
+</html>
